@@ -1,3 +1,5 @@
+<script src='https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML'></script>
+
 ##ABSTRACT
 
 우리는 RNN 과 LSTM 을 간단히 구성하는 방법을 제안한다. 현재 신경망에서 가장 성공적이라고 하는 Dropout 은 RNN 이나 LSTM 과는 잘 맞지 않는다. 이 논문에서는 LSTM에 dropout 을 올바르게 적용함으로써 여러가지 작업에서 오버피팅을 잘 억제하는 것을 보인다. 이러한 작업에는 언어모델, 음성인식, 이미지 캡션생성, 기계번역등이 있다.
@@ -17,3 +19,8 @@ Pham 역시 이것과 유사한 RNN 을 개발하고 손글씩 인식에 사용�
 이 논문에서, 다른과 같은 작업을 염두에 둔다 : 언어 모델, 음성 인식, 기계 번역.  언어모델은 Mikolov 에 의해서 RNN 으로 이루어낸 첫번째 성과이다. RNn 은 또한 음석인식과 기계번역에도 활용되는데 이는 언어모델, re-ranking 혹은 phrase modeling 을 활용한 것들이다. 
 
 ##3 REGULARIZING RNNS WITH LSTM CELLS
+
+이섹션에서는 LSTM 에 대해서 심도있게 설명하겠다. 이어서 어떻게 구성하는지와 왜 이런 형태가 되었는지에 대해서 이야기하려고 한다.
+
+타임스탬프와 레이어들을 어떻게 표시하는지 살펴보자. n-차원의 상태값을 가지고 있다. 이것을 타임스탬프 t 에 
+
