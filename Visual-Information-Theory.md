@@ -150,6 +150,98 @@ Bob 이 메시지를 특정 코드로 인코딩해서 이들을 연결해서 길
 
 ##Optimal Encodings
 
+You can think of this like having a limited budget to spend on getting short codewords. We pay for one codeword by sacrificing a fraction of possible codewords.
+
+길이가 0 인 코드에 대한 교환가치는 1, 즉 모든 코드에 대해서이다 - 만약에 길이 0 인 코드를 사용하려고 한다면, 다른  어떤 코드도 추가로 사용할 수 없다. "0" 과 같은 길이 1인 코드에 대한 교환가치는 전체 코드의 1/2 이다. 왜냐하면 전체 코드의 절반이 0 으로 시작하기 때문이다. "01" 과 길이가 2인 코드의 가치는 1/4 이 된다. 전체 코드 집합중에 1/4 이 "01" 로 시작하기 때문이다. 일반화해서, 코드의 가치는 길이가 늘어날수록 지수적으로 감소한다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/code-costonly.png)
+
+Note that if the cost decays as a (natural) exponential, it is both the height and the area!
+
+전체 메시지를 짧게 하고 싶으면 짧은 코드를 사용하면 된다. 메시지 안에서 각각의 코드가 차지하는 크기는 사용빈도에 코드길이를 곱한 만큼이다. 예를 들어, 50% 빈도로 등장하는 4bit 코드를 보낸다고 할때, 평균 메시지의 길이는 이 코드를 사용하지 않을때보다 2bit 가 더 길어진다. 이것을 사각형으로 그려서 표현 할 수 있다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/code-lengthcontrib.png)
+
+These two values are related by the length of the codeword. 우리가 사용하는 총량은 코드의 길이를 결정한다. 코드의 길이는 평균 메시지의 길이가 얼마나 증가할지를 결정한다. 이것을 그림으로 표현하면 다음과 같다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/code-cost.png)
+
+짧은 코드는 평균 메시지의 길이를 줄여주지만 비싸고, 긴 코드값은 평균 메시지의 길이는 늘어나지만 비교적 값이 싸다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/code-cost-longshort.png)
+
+어떻게 하면 한정된 자원을 효율적으로 쓸수 있을까? 각각의 경우에 코드를 얼마나 사용해야 하는가?
+
+Just like one wants to invest more in tools that one uses regularly, we want to spend more on frequently used codewords.  매우 쉽게 이것을 처리하는 방법이 있다: 예산안에서 이벤트가 얼마나 자주발생하는지 빈도를 세어보는 것이다. 예를 들어, 이벤트가 50% 확률로 발생했다면, 우리는 이것을 위해 코드를 줄이기 위해 50%를 사용하면 된다. 이벤트가 1% 로 발생하면, 전체 코드풀에서 1%의 가치를 지불하면 된다. 이경우에는 코드가 길다고 해서 특별히 신경쓸 필요가 없기 때문이다.
+
+매우 간단하지만, 의외로 잘 동작할 것 같지 않나? 그렇다는 것을 한번 증명해 보겠다. 
+
+다음 증명은 그림을 통해서 어렴풋하게 이해할 수 있을 것이다. 하지만 완전히 이해하려면 시간이 걸릴 것이고, 이부분이 이 글 전체에서 가장 어려운 부분이다. 독자들은 가벼운 마음을 이 증명을 넘기고 다음챕터로 가도 상관없다.
+
+Let’s picture a concrete example where we need to communicate which of two possible events happened. 사건 a 가 발생할 확률은 p(a) 가 되고, 사건 b 가 발생할 확률은 p(b) 가 된다. 이제 위의세 설명한 방법을 사용할 것인데, a 를 짧게 인코딩하게 되면 p(a) 에 대한 부분을 사용하고, b 를 짧게 인코딩하게 되면 p(b) 를 사용하다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/code-auction-balanced-noderivs.png)
+
+비용과 길이는 하나의 경계면을 공유한다. 이게 무슨 의미일까?
+
+코드의 길이를 조금 바꾸었을때 비용과 길이의 비율이 어떻게 바뀌는지 살펴보자. 코드의 길이를 조금 늘리면, 전체 메시지의 길이는 ...
+(어려워서 일단 패스)
+
+## Calculating Entropy
+메시지의 길이 L 에 대한 비용을 살펴보면 ![](http://www.sciweavers.org/download/Tex2Img_1470290582.jpg) 이 된다. 이것을 뒤집어서 주어진 비용을 주면 메시지의 길이를 구할 수 있다: ![](http://www.sciweavers.org/download/Tex2Img_1470290727.jpg). 코드 x 의 사용빈도를  p(x) 라고 하면, 그 길이는 ![](http://www.sciweavers.org/download/Tex2Img_1470290866.jpg) 이다. 이것이 코드 길이의 최소값이다. 
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/entropy-def-notitle.png)
+
+앞에서 메시지를 압축할 때 이론적 한계가 있다고 말했다. 평균적으로 코드들이 분포 p 를 가지고 있다고하자. 메시지의 이론적 최소값은 각각의 코드가 최소길이를 가졌을때가 된다. 이것을 p 의 엔트로피, H(p) 라고 부른다. 우리는 codewords 의 최소값을 알 수 있는데, 다음과 같이 계산한다. 
+
+![](http://www.sciweavers.org/download/Tex2Img_1470291386.jpg)
+
+(종종 엔트로피를 ![](http://www.sciweavers.org/download/Tex2Img_1470291431.jpg) 로 쓰기도 한다. ![](http://www.sciweavers.org/download/Tex2Img_1470291483.jpg) 의 정리를 이용하였다. 나는 처음 버젼이 좀더 직관적이라고 생각하고, 따라서 이것을 처음 것을 사용하도록 하겠다.)
+
+No matter what I do, on average I need to send at least that number of bits if I want to communicate which event occurred.
+
+무엇인가를 전달하는데 필요한 정보의량은 압축에 대해서도 똑같이 적용된다. 하지만 이런 것들을 고려해야하는 다른 이유가 또 있나? 그렇다. 이러한것은 내가 얼마나 정확히 알고 있는지를 서술해주고, 정보를 계측하는 방법을 제공한다.
+
+만약에 무슨일이 일어날지 알고 있다면, 나는 메시지를 보낼 필요가 없다. 두가지 사건이 각각 50% 확률로 발생한다면, 나는 단지 1bit 만 보내면 된다. 만약에 64개의 상황이 똑같은 확률로 발생한다면 나는 6bit 만을 사용하면 된다. 확률을 한쪽에 몰릴수록, 인코딩을 잘 해서 메시지를 더 짧게 만들 수 있다. 확률이 고르게 분포될수록 메시지는 더 길어지게 된다. 
+
+결과가 불확실하면 , 무슨 일이 일었났는지 알기 위해서는 좀더 많은 정보가 필요하다. 
+- 역자주) 이건 해석이 필요한데, 발생 빈도가 고를 수록 결과는 좀더 불확실해진다. 만약에 하나의 사건의 발생빈도가 높다면 우리는 결과를 쉽게 예측할수 있고, 불확실성은 떨어진다. 예를 들어 오늘밤 지구가 운석에 충돌할 확률은 0은 아니지만 0에 가깝기 때문에 이것은 99.9% 발생하지 않는다고 이야기 할수 있다. 다른 경우로 주사위를 굴려서 1이 나올지 확신할수 없다. 정확히는 16.6% 만큼 1이 나오는 것을 확신할 수 있다. 결과가 불확실하다는 것은 그런 의미이다.
+
+##Cross-Entropy
+
+호주로 이사하고 얼마 안되어서, Bob 은 Alice (내 상상의 산물중 하나) 와 결혼하였다. 놀랍게도, Alice는 개를 좋아하지 않았다. 그녀는 고양이를 좋아하였다. 그럼에도 불구하고, 그 둘은 동물을 좋아한다는 점과 사용하는 단어가 매우 적다는 공통점을 찾을 수 있었다. 
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/DogCatWordFreq.png)
+
+이 둘은 똑같은 단어를 사용하지만, 빈도수가 다르다. Bob은 개에 대해서 주로 이야기하지만 Alice 는 주로 고양에 대해서 이야기한다.
+
+처음에는 Alice는 나에게 Bob 의 code(인코딩 매핑 코드) 를 사용해서 메시지를 보냈다. 불행하게도 그녀의 메시지는 필요이상으로 길어졌다. Bob의 code는 자신의 확률분포도에 맞추어져있었다. Aclies는 다른 확률 분포를 가지고 있기때문에, 그의 code는 최적화가 되지 못했다. Bob이 자신에 맞춘 code 를 사용할 때 평균 codewords 의 길이는 1.75bit 지만 Alice 가 그의 code를 사용하면 2.25bit 가 된다. 둘이 비슷하지 않을 수록 더 나빠지게 된다.
+
+임의의 분포에 맞추어진 최적의 코드를 다른 분포에 사용했을 때, 그 코드에 대한 평균 길이를 크로스-엔트로피 cross-entropy 라고 부른다. 일반적으로 크로스-엔트로피를 이렇게 정의한다.
+
+![](http://www.sciweavers.org/download/Tex2Img_1470297638.jpg)
+
+이경우에는, Bob 의 단어 빈도에 대한 Alice 의 단어 빈도의 크로스-엔트로피가 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/CrossEntropyDef.png)
+
+통화비용을 계속 낮추기 위해, 나는 Alice 에게 자신만의 code 를 사용해달라고 요청했다. 기대한 대로, 이 방법은 그녀의 평균 메시지 길이를 줄이는 효과가 있었다. 하지만 새로운 문제가 발생하였다. Bob 이 종종 Alice 의 코드를 사용하는 것이다. 놀랍게도 Bob 이 Alice 의 code 를 사용하는 것이 그 반대보다 더 나쁜 결과가 나왔다!
+
+이제 네가지 확률을 가지고 있다.
+
+Bob 이 자신의 코드를 사용할때 H(p) = 1.75 bits
+Alice 가 Bob의 코드를 사용할때 Hp(q) = 2.25 bits
+Alice 가 자신의 코드를 사용할때 H(p) = 1.75 bits
+Bob 이 Alice 의 코드를 사용할때 H(p) = 2.375 bits
+
+이것은 보기에 매우 비직관적이다. ![](http://www.sciweavers.org/download/Tex2Img_1470300560.jpg) 이 공식을 봐도 쉽게 알 수 있다. 이들의 상관과계를 알 수 있는 방법이 없을까?
+
+아래의 다이어그램에서, 각각의 도표는 위의4가지 확률을 표현한것이다. 각각의 도표는 이전에 사용한 다이어그램과 똑같은 방법으로 평균 메시지 길이를 표현하였다. 메시지가 똑같은 분포를 가지고 있고, 똑같은 코드를 사용한다면 같은 높이층에 위치하도록 하였다. 이것은 분포와 코드를 같이 볼수 있는 방법중 하나이다.
 
 
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/CrossEntropyCompare.png)
 
+![](http://www.sciweavers.org/download/Tex2Img_1470300560.jpg). 왜 이렇게 되는지 이해할수 있겠는가? Hq(p) 의 값이 매우 큰 이유는 p 의 경우에 (좌상단) (파랑) 사건이 가장 많은 경우인데, q 의 경우에 (우하단) 는 매우 드문 사건이기 때문이다. 이와는 다르게 q 에서 일반적인 것은 p 에서 보다 덜 일반적인것은 맞는데 엄청나게 드문 케이스까지는 아니다. 그래서 Hp(q) 의 값이 상대적으로 덜 높았던 이유이다.
+
+크로스-엔트로피는 대칭적이지는 않다.
+그럼 왜 이런 크로스-엔트로피를 신경써야 하는가? 그것은 크로스-엔트로피가 두개의 다른 확률분포를 비교할수 있는 방법을 제공해주기 때문이다. 
