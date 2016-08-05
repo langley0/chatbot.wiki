@@ -244,4 +244,141 @@ Bob 이 Alice 의 코드를 사용할때 H(p) = 2.375 bits
 ![](http://www.sciweavers.org/download/Tex2Img_1470300560.jpg). 왜 이렇게 되는지 이해할수 있겠는가? Hq(p) 의 값이 매우 큰 이유는 p 의 경우에 (좌상단) (파랑) 사건이 가장 많은 경우인데, q 의 경우에 (우하단) 는 매우 드문 사건이기 때문이다. 이와는 다르게 q 에서 일반적인 것은 p 에서 보다 덜 일반적인것은 맞는데 엄청나게 드문 케이스까지는 아니다. 그래서 Hp(q) 의 값이 상대적으로 덜 높았던 이유이다.
 
 크로스-엔트로피는 대칭적이지는 않다.
-그럼 왜 이런 크로스-엔트로피를 신경써야 하는가? 그것은 크로스-엔트로피가 두개의 다른 확률분포를 비교할수 있는 방법을 제공해주기 때문이다. 
+그럼 왜 이런 크로스-엔트로피를 신경써야 하는가? 그것은 크로스-엔트로피가 두개의 다른 확률분포를 비교할수 있는 방법을 제공해주기 때문이다. 분산도 p 와 q 의 차이가 클수록, q 에 대한 p 의 크로스-엔트로피는 p 의 엔트로피보다 더 크게 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/CrossEntropyPQ.png)
+
+같은 원리로 p 가 q 와 차이가 클수록, p 에 대한 q의 크로스-엔트로피는 q 의 엔트로피보다 커지게 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/CrossEntropyQP.png)
+
+재미있는 사실은 엔트로피와 크로스-엔트로피사이에 있는 차이이다. 이 차이의 의미는 우리가 다른 것에 최적화된 코드를 사용했을때 우리가 보내게 되는 메시지가 얼마나 더 길어지는지를 의미한다. 두개의 분산수치가 같다면, 이 차이는 0 이 된다. 두개사이의 차이가 커질수록 엔트로피간의 차이도 같이 커지게 된다.
+
+이차이는 Kullback-Leibler 확산이라고 부르는데 줄여서 KL 확산이라고 부른다. q에 대한 p의 KL 확산은 Dq(p) 라고 정의한다.
+
+![](http://www.sciweavers.org/download/Tex2Img_1470357522.jpg)
+
+KL 확산의 정말 멋진점은 이것이 두 분산도의 차이에 비례한다는 것이다. 따라서 두개의 분산이 얼마나 다른지 측정할 수 있게 된다! (이 말의 의미를 이해했다면, 정보기하학을 이해 할 수 있게 된 것이다)
+
+크로스-엔트로피 와 KL 확산은 머신러닝에서 정말 유용하다. 우리는 어떤 분산도가 다른것과 얼마나 비슷한지 알고 싶을때가 있다. 예를 들어  예측 결과가 실제 자료와 얼마나 비슷한지 알고 싶을때가 있다. KL 확산은 유사도 측정을 하는 좋은 방법이고 그밖에 활용도는 매우 많다.
+
+##Entropy and Multiple Variables
+
+다시 날씨와 옷으로 돌아가자
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/prob-2D-factored1-detail.png)
+
+내 어머니는 다른 부모들처럼, 내가 날씨에 맞는 옷을 입지 않을까 걱정한다. (이런 걱정은 다 이유가 있는데, 나는 겨울에도 가끔 코트를 챙겨가지 않곤 한다.) 어쨌든, 그래서 어머니는 날씨와 내가 무엇을 입었는지 알고 싶어한다. 내가 이러한 정보를 어머니께 보내는데 얼만큼의 비트가 필요할까?
+
+아마도, 이것에 대해서 쉬운 접근은 확률 분포를 1차원으로 만들어보는 것일것이다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/prob-2D-factored1-flat.png)
+
+이제 이러한 확률에 대한 최적의 codewords 를 유추해서 평균 메시지 길이를 계산 할 수 있다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-flat.png)
+
+이것을 X-Y 병합(joint) 엔트로피 라고 부르고 다음과 같이 정의한다
+
+![](http://www.sciweavers.org/download/Tex2Img_1470362811.jpg)
+
+이것은 일반적인 엔트로피의 정의와 완전히 같고, 다만 변수가 하나 더 추가되었을 뿐이다.
+
+좀 더 괜찮아 보이는 방법으로는, 이번에는 1차원으로 펴지 말고 code 의 길이를 세번째 차원으로 추가하는 것이다. 이제 엔트로피는 입체적으로 보이게 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-3D.png)
+
+어머니가 이미 날씨를 알고 있다고 하자. 뉴스덕분에 말이다. 그러면 이제 내가 전달해야하는 정보는 어떻게 될까?
+
+이경우에는 내가 입고 있는 옷에 대한 정보만큼을 전달하면 될것처럼 보인다. 하지만 나는 좀 더 정보량을 줄이고 싶은데, 내가 입고 있는 옷은 날씨에 의해 어느정도 결정되어버리기 때문이다! 비오는날과 날씨가 좋은 날에 경우를 각각 분리해서 생각해보자.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/HxCy-sep.png)
+
+두가지 경우에, 나는 일반적인 경우에 그다지 정보를 많이 보낼 필요가 없다. 날씨만 봐도 내가 무슨 이야기를 할지 대충 상상할 수 있기 때문이다. 날씨가 맑으면, 나는 [좋은날씨용-code] 라는 것을 사용하면 되고, 날씨가 나쁘면 거기에 최적화된 code 를 사용하면 된다. 양쪽다, 나는 통합용으로 된 code 를 쓰는것보다 더 적은 정보를 전송하게 된다. 내가 어머니에게 보내야 하는 평균 정보량을 측정하려면, 나는 이 두가지 경우를 같이 고려하여야 한다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/HxCy.png)
+
+이것을 조건부 엔트로피 라고 부른다. 방정식은 다음과 같다.
+
+![](http://www.sciweavers.org/download/Tex2Img_1470364319.jpg)
+
+##Mutual Information
+
+이전 글에서, 하나의 변수요인을 알고 있으면 연관된 다른 변수요인에 대해서 더 적은 정보량을 사용해서 전송할 수 있는 것을 보았다.
+
+하나의 막대에 정보량을 표시하는 것도 좋은 방법이다. 서로간에 공유하는 정보가 있다면 이막대에 서로 겹치에 표시된다. 예를 들어, X 와 Y는 일부정보를 공유하고, 따라서 H(X) 와 H(Y) 는 막대에 겹치는 구간이 있다. 마찬가지로 H(X, Y) 는  이 들을 합친 정보이고, 따라서 H(X) 와 H(Y) 의 합이 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-info-1.png)
+
+이방법으로 생각을 넓혀나가면, 많은 것들이 쉽에 이해 된다.
+
+예를 들어, 앞에서 X 와 Y 를 한꺼번에 전달하려면(H(X,Y) 병합 엔트로피)  X 에 대한 것만 전달하는 것보다(H(X) - 주변 엔트로피)  더 많은 정보량이 필요하다. 하지만 Y 를 알고 있다면, X 에 대해서 이야기하기 위해 더 적은 정보량만 있으면 된다 (H(X|Y) - 조건부 엔트로피)
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-overview.png)
+
+말로하면 좀 복잡한데, 위의 막대 그림을 보면 좀 이해하기 쉬을 것이다. H(X|Y) 에 상대가 Y 를 이미 알고 있을때 X 를 알려주기 위해 필요한 정보량이다. 그림으로 표현하면 H(X|Y) 는  H(X) 에서 H(Y) 에 겹치지 않는 영역에 해당한다. 
+
+부등식 ![](http://www.sciweavers.org/download/Tex2Img_1470365349.jpg) 을 다이어그램으로 표현하면 다음과 같다,.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-info-4.png)
+
+또다른 등식 H(X,Y) = H(Y) + H(X|Y) 을 보자. X 와 Y 를 동시에 표현하는 정보량은 Y 의 정보량에 Y 를 통하지 않는 X 의 정보량을 더한만큼이다. 
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-overview-sum.png)
+
+다시 말하지만, 방정식으로 보면 어렵지만 이것을 막대로 표시하면 쉽다.
+
+이 시점에서 우리는 X 와 Y 를 통해 많은 것을 알 수 있다.   각각의 정보량에 해당하는 H(X) 와 H(Y) 가 있다. 이 둘을 합친 정보량인 H(X, Y) 도 있다. 한쪽에는 속하는데 다른쪽에는 속하지 않는 정보량 H(X|Y), H(Y|X) 도 있다. 이들을 이용해서 전체에서 공통된 부분을 표시할 수 도 있다. 이것을 상호 교집합 I(X, Y) 이라고 부른다. 
+
+I(X,Y) = H(X) + H(Y) - H(X,Y)
+ 
+이 정의는 H(X) + H(Y) 가 교집합을 두번 포함하고 있고, H(X,Y) 는 교집합을 한번 포함하고 있기 때문에 성립된다. (앞의 막대 다이어그램을 참조)
+
+교집합을 이용해서 변량(variation of information) 을 구할 수 있다. 변량은 X,Y 가 서로가 공통적으로 가지고 있지 않은 정보들을 의미한다. 이것은 다음과 같이 정의한다
+
+V(X,Y) = H(X,Y) - I(X,Y)
+
+변량은 중요한데, 이것을 이용해서 각각의 집합들의 다름정도를 측정할수 있기 때문이다. 두 정보중 하나를 알고 있을때 다른 것도 알 수 있다면 변량은 0 이되고, 변량 값이 커질수록 각각의 정보들은 서로 독립적이 된다.
+
+이것이 KL 확산과 무슨 관계가 있고, 다름을 측정할 수 있다는 말인가? 생각해보면, KL 확산은 같은 변인(variables) 사용한 두개의 서로 다른 분산에 대해 차이정도를 측정할 수 있게 했다. 이와 달리, 정보변량은 여러 변인들을 모아놓은 분산에 대한 차이를 알수 있게 해준다. KL 확산은 분산들 사이의 차이뿐 아니라, 분산안에 변량의 차이에 대한 것이기도 한다. 
+
+말이 어려운데 .. 다이어그램에 이 설명을 넣어보도록 하겠다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/Hxy-info.png)
+
+##Fractional Bits
+
+정보이론에서 가장 비직관적인 것은 비트을 소숫점 이하로 표시하는 것이다. 이건 상당히 이상한데 비트를 반으로 쪼개는 것이 도대체 무슨 뜻이란 말인가?
+
+간단히 말하면, 어떤 하나의 메시지가 아니라 전체 메시지의 평균 길이에 대한 이야기이다. 전체의 절반은 1bit 를 보내고, 나머지는 절반은 2bit 를 보냈다고 하면 평균 메시지의 bit 값은 1.5bit 가 된다. 평균을 내었을때 0.5 비트가 되는 것은 딱히 이상해 보이진 않는다.
+
+하지만 이 대답은 본질적인 대답이 되지는 않는다. codewords 의 최적의 길이가 소숫점이하값을 가진다면 , 이것은 무슨 말일까?
+
+확률분포의 a 라는 사건이 71%로 발생했다면 다른 사건 b는 29% 로 발생한것이 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/halfbit-ab.png)
+
+이것을 최적화된 code 로 표현하면 a 를 표현하는데 0.5bit 가필요하고 b 는 1.7bit 가 필요하다. 이둘중하나를 codeword로 변화해서 보내려고 한다면, 딱봐도 불가능하다. 비트에 심어 보내려면 정수로 바뀌어야 하고 따라서 당연히 1bit 가 된다.
+
+..하지만 한번에 여러 메시지를 보낸다고 하면, 지금 말하고자 하는 것이 좀더 분명해진다. 이 분산도를 가지는 두가지 사건에 대해서 이야기한다고 해보자. 만약에서 이들이 독립사건이라면 우리는 2bit 를 보내야한다. 
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/halfbit-ab2.png)
+
+aa 를 전송하는데 전체 시간의 절반을 소모하고, ab, ba 는 21% 시간동안 , 마지막으로 bb 는 8%의 시간을 차지하게 된다. 이경우에도 이상적인 code 는 소숫점을 포함한 형태가 된다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/halfbit-ab-idealcode.png)
+
+만약에 codeword 의 길이를 정수값으로 바꾸면 아래와 같다.
+
+![](http://colah.github.io/posts/2015-09-Visual-Information/img/halfbit-ab-code.png)
+
+이 code 로는 평균 메시지 길이가 1.8bit 가 된다. 이것은 각각의 사건이 독립적이라고 할때 2bit 보다 작게 된다. 이것을 이용하면, 개별사건을 보내는데 0.9bit 가 소모된다는 것을 알 수 있다. 우리가 한번에 여러개의 사건에 대해서 보낸다면 좀더 작은 결과를 얻을 수 있다. 이 값 n 이 무한에 가까워지면, the overhead due to rounding our code would vanish, 따라서 codeword 의 비트수는 엔트로피에 다가가게 된다.
+
+이론을 확장하면, a에 대해서 이상적인 codeword 의 길이가 0.5 bit 라고 하면 aa 에 대해서는 1bit 가 된다. 소숫점을 포함해서 codeword 의 길이를 더하면 된다. 한번에 여러 사건을 보낸다고 하면 그들의 이상적인 길이를 더하면 된다.
+
+이러한 방법으로 실제로 정보를 보낼때는 정수단위로만 계산한다고 할지라도, 해당정보에 대한 소숫점 bit 값이 의미가 있게 된다. 
+
+(In practice, people use particular coding schemes which are efficient to different extents. Huffman coding, which is basically the kind of code we've sketched out here, doesn't handle fractional bits very gracefully -- you have to group symbols, like we did above, or use more complicated tricks to approach the entropy limit. Arithmetic coding is a bit different, but elegantly handles fractional bits to be asymptotically optimal.)
+
+http://colah.github.io/posts/2015-09-Visual-Information/ 에서 Conclusion 를 이어나가도록 하자.
+
